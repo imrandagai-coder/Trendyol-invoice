@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+        }
+        .logo-section h1 {
+            margin: 0;
+            color: #1e3a8a; /* Dark Blue */
+            font-size: 24px;
+        }
+        .logo-section p {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: #666;
+        }
+        .company-details {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .company-name {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 15px;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .invoice-title-section {
+            text-align: right;
+        }
+        .invoice-title {
+            font-size: 42px;
+            color: #333;
+            margin: 0;
+            line-height: 1;
+            font-weight: 300;
+        }
+        .invoice-number {
+            color: #666;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        .invoice-meta {
+            margin-top: 20px;
+            font-size: 13px;
+        }
+        .meta-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 5px;
+        }
+        .meta-label {
+            color: #888;
+            margin-right: 15px;
+        }
+        .balance-due-bar {
+            background-color: #f3f4f6;
+            padding: 8px 15px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            min-width: 250px;
+        }
+        .columns {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .col {
+            flex: 1;
+        }
+        .col-header {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .address-block strong {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .address-block {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #444;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th {
+            background-color: #1f2937; /* Dark Gray/Black */
+            color: white;
+            padding: 12px 10px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 13px;
+        }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .totals-section {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .totals-table td {
+            border: none;
+            padding: 5px 10px;
+        }
+        .totals-label {
+            color: #666;
+            text-align: right;
+        }
+        .totals-value {
+            text-align: right;
+            min-width: 100px;
+        }
+        .grand-total {
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            padding-top: 10px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-grid">
+        <div class="logo-section">
+            {{logoSection}}
+            
+            <div class="company-details">
+                <span class="company-name">{{companyName}}</span>
+                {{companyAddress}}<br>
+                {{companyCity}}, {{companyCountry}}<br>
+                {{companyEmail}}
+            </div>
+        </div>
+
+        <div class="invoice-title-section">
+            <h1 class="invoice-title">INVOICE</h1>
+            <div class="invoice-number"># {{invoiceNumberSimple}}</div>
+
+            <div class="invoice-meta">
+                <div class="meta-row">
+                    <span class="meta-label">Date:</span>
+                    <span>{{date}}</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Payment Terms:</span>
+                    <span>Trendyol</span>
+                </div>
+                <div class="meta-row">
+                    <span class="meta-label">Due Date:</span>
+                    <span>{{date}}</span>
+                </div>
+            </div>
+
+            <div class="balance-due-bar">
+                <span>Balance Due:</span>
+                <span>AED 0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="columns">
+        <div class="col">
+            <span class="col-header">Bill To:</span>
+            <div class="address-block">
+                <strong>{{customerName}}</strong>
+                {{customerAddress}}<br>
+                {{customerCity}}<br>
+                {{customerPhone}}
+            </div>
+        </div>
+        <div class="col">
+            <span class="col-header">Ship To:</span>
+            <div class="address-block">
+                <strong>{{customerName}}</strong>
+                {{customerAddress}}<br>
+                {{customerCity}}<br>
+                {{customerPhone}}
+            </div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th width="50%">Item</th>
+                <th width="15%">Quantity</th>
+                <th width="15%" class="text-right">Rate</th>
+                <th width="20%" class="text-right">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{itemsRows}}
+        </tbody>
+    </table>
+
+    <div class="totals-section">
+        <table class="totals-table">
+            <tr>
+                <td class="totals-label">Subtotal:</td>
+                <td class="totals-value">AED {{subtotal}}</td>
+            </tr>
+            <tr>
+                <td class="totals-label">VAT (5%):</td>
+                <td class="totals-value">AED {{vat}}</td>
+            </tr>
+            <tr>
+                <td class="totals-label grand-total">Total:</td>
+                <td class="totals-value grand-total">AED {{total}}</td>
+            </tr>
+            <tr>
+                <td class="totals-label">Amount Paid:</td>
+                <td class="totals-value">AED {{total}}</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

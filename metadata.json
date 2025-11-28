@@ -1,0 +1,5 @@
+{
+  "name": "Trendyol UAE Invoice Generator",
+  "description": "A comprehensive invoice management system for Trendyol UAE orders. Features manual order entry, Excel bulk upload, local database persistence, and UAE-compliant Tax Invoice PDF generation (5% VAT).",
+  "requestFramePermissions": []
+}
